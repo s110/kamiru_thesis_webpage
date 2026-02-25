@@ -1,0 +1,121 @@
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+}
+
+.timeline__step {
+    display: flex;
+    gap: 20px;
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+}
+
+.timeline__marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.timeline__icon {
+    z-index: 2;
+    background: var(--color-bg);
+    border-radius: 50%;
+}
+
+.timeline__icon--completed {
+    color: var(--color-primary-light);
+    filter: drop-shadow(0 0 8px rgba(64, 145, 108, 0.4));
+}
+
+.timeline__icon--current {
+    color: var(--color-accent);
+    animation: pulse 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(212, 163, 115, 0.4));
+}
+
+.timeline__icon--pending {
+    color: var(--color-text-dim);
+}
+
+.timeline__line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    margin: 4px 0;
+}
+
+.timeline__line--completed {
+    background: linear-gradient(to bottom, var(--color-primary-light), var(--color-primary));
+}
+
+.timeline__line--current {
+    background: linear-gradient(to bottom, var(--color-accent), var(--color-text-dim));
+}
+
+.timeline__line--pending {
+    background: var(--color-border);
+}
+
+.timeline__content {
+    flex: 1;
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+.timeline__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.timeline__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.timeline__date {
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+    white-space: nowrap;
+}
+
+.timeline__description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.timeline__badge {
+    display: inline-flex;
+    padding: 4px 14px;
+    border-radius: var(--radius-xl);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(212, 163, 115, 0.15);
+    color: var(--color-accent);
+}
+
+.timeline__badge--done {
+    background: rgba(45, 106, 79, 0.15);
+    color: var(--color-primary-light);
+}
+
+@media (max-width: 768px) {
+    .timeline__content {
+        padding: 18px;
+    }
+
+    .timeline__header {
+        flex-direction: column;
+    }
+}
