@@ -1,18 +1,27 @@
 import { useState } from 'react'
-import { Search, PackageSearch } from 'lucide-react'
+import { Search, PackageSearch, FileBarChart, ShieldCheck, Leaf } from 'lucide-react'
 import TrackingTimeline from '../components/TrackingTimeline'
 import type { TrackingStep } from '../components/TrackingTimeline'
 import './Tracking.css'
 
-const mockTrackingData: Record<string, { donor: string; date: string; items: string; steps: TrackingStep[] }> = {
+const mockTrackingData: Record<string, { donor: string; date: string; items: string; steps: TrackingStep[]; completed?: boolean }> = {
     'REV-ABC123': {
         donor: 'María García',
         date: '15 de febrero, 2025',
         items: '8 prendas (ropa de adulto, abrigos)',
+        completed: false,
         steps: [
             { id: 1, title: 'Donación Registrada', description: 'La donación fue registrada exitosamente en la plataforma Revie.', date: '15 Feb 2025', status: 'completed' },
             { id: 2, title: 'Recojo Coordinado', description: 'Se confirmó la fecha de recojo con el donante. Unidad de transporte asignada.', date: '16 Feb 2025', status: 'completed' },
-            { id: 3, title: 'Prendas Recogidas', description: 'Las prendas fueron recogidas exitosamente del domicilio del donante en Miraflores.', date: '18 Feb 2025', status: 'completed' },
+            {
+                id: 3,
+                title: 'Prendas Recogidas',
+                description: 'Las prendas fueron recogidas exitosamente del domicilio del donante en Miraflores.',
+                date: '18 Feb 2025',
+                status: 'completed',
+                image: '/tracking/tracking_1_recojo.jpg',
+                imageAlt: 'Recojo de prendas del domicilio de María García',
+            },
             { id: 4, title: 'Clasificación y Control de Calidad', description: 'Las prendas están siendo clasificadas por tipo, talla y estado. Se verifica la calidad de cada prenda.', date: '19 Feb 2025', status: 'current' },
             { id: 5, title: 'Distribución a la Comunidad', description: 'Las prendas serán distribuidas a familias de Pamplona Alta, San Juan de Miraflores.', date: 'Pendiente', status: 'pending' },
             { id: 6, title: 'Entrega Confirmada', description: 'Se generará un reporte de impacto con evidencia de la entrega exitosa.', date: 'Pendiente', status: 'pending' },
@@ -22,15 +31,99 @@ const mockTrackingData: Record<string, { donor: string; date: string; items: str
         donor: 'Carlos López',
         date: '10 de febrero, 2025',
         items: '12 prendas (ropa de niño, zapatos)',
+        completed: true,
         steps: [
             { id: 1, title: 'Donación Registrada', description: 'La donación fue registrada exitosamente en la plataforma Revie.', date: '10 Feb 2025', status: 'completed' },
             { id: 2, title: 'Recojo Coordinado', description: 'Se confirmó la fecha de recojo con el donante.', date: '11 Feb 2025', status: 'completed' },
-            { id: 3, title: 'Prendas Recogidas', description: 'Las prendas fueron recogidas del domicilio del donante en Surco.', date: '13 Feb 2025', status: 'completed' },
-            { id: 4, title: 'Clasificación y Control de Calidad', description: 'Las prendas fueron clasificadas y aprobadas para distribución.', date: '14 Feb 2025', status: 'completed' },
+            {
+                id: 3,
+                title: 'Prendas Recogidas',
+                description: 'Las prendas fueron recogidas del domicilio del donante en Surco.',
+                date: '13 Feb 2025',
+                status: 'completed',
+                image: '/tracking/tracking_2_recojo.jpg',
+                imageAlt: 'Recojo de prendas del domicilio de Carlos López',
+            },
+            {
+                id: 4,
+                title: 'Clasificación y Control de Calidad',
+                description: 'Las prendas fueron clasificadas y aprobadas para distribución. 12 de 12 prendas aptas.',
+                date: '14 Feb 2025',
+                status: 'completed',
+                image: '/tracking/tracking_2_clasificacion.jpg',
+                imageAlt: 'Prendas clasificadas por tipo y talla',
+            },
             { id: 5, title: 'Distribución a la Comunidad', description: 'Las prendas fueron entregadas a 4 familias de la zona de Pamplona Alta.', date: '17 Feb 2025', status: 'completed' },
-            { id: 6, title: 'Entrega Confirmada', description: '¡Entrega exitosa! Reporte de impacto generado y enviado al donante por correo.', date: '17 Feb 2025', status: 'completed' },
+            {
+                id: 6,
+                title: 'Entrega Confirmada',
+                description: '¡Entrega exitosa! Las prendas fueron recibidas con éxito por las familias beneficiarias.',
+                date: '17 Feb 2025',
+                status: 'completed',
+                image: '/tracking/tracking_2_entrega.jpg',
+                imageAlt: 'Entrega de prendas a familias de Pamplona Alta',
+            },
         ],
     },
+}
+
+// Impact report component for completed donations
+function ImpactReport({ donor, items }: { donor: string; items: string }) {
+    return (
+        <>
+            <div className="report__header">
+                <FileBarChart size={22} className="report__header-icon" />
+                <span className="report__title">Reporte de Impacto</span>
+            </div>
+
+            <div className="report__grid">
+                <div className="report__metric">
+                    <span className="report__metric-value">4</span>
+                    <span className="report__metric-label">Familias beneficiadas</span>
+                </div>
+                <div className="report__metric">
+                    <span className="report__metric-value">12</span>
+                    <span className="report__metric-label">Prendas entregadas</span>
+                </div>
+                <div className="report__metric">
+                    <span className="report__metric-value">~6 kg</span>
+                    <span className="report__metric-label">Residuo textil evitado</span>
+                </div>
+            </div>
+
+            <div className="report__details">
+                <div className="report__detail-row">
+                    <span className="report__detail-label">Donante</span>
+                    <span className="report__detail-value">{donor}</span>
+                </div>
+                <div className="report__detail-row">
+                    <span className="report__detail-label">Prendas donadas</span>
+                    <span className="report__detail-value">{items}</span>
+                </div>
+                <div className="report__detail-row">
+                    <span className="report__detail-label">Zona de entrega</span>
+                    <span className="report__detail-value">Pamplona Alta, SJM</span>
+                </div>
+                <div className="report__detail-row">
+                    <span className="report__detail-label">ONG gestora</span>
+                    <span className="report__detail-value">Asociación Revie</span>
+                </div>
+                <div className="report__detail-row">
+                    <span className="report__detail-label">Estado final</span>
+                    <span className="report__detail-value" style={{ color: 'var(--color-primary-light)' }}>✓ Completado</span>
+                </div>
+            </div>
+
+            <div className="report__footer">
+                <ShieldCheck size={16} className="report__footer-icon" />
+                <span>Verificado por Revie — Transparencia y trazabilidad garantizada</span>
+            </div>
+            <div className="report__footer" style={{ marginTop: '4px' }}>
+                <Leaf size={16} className="report__footer-icon" />
+                <span>Esta donación evitó ~18 kg de CO₂ equivalente en emisiones textiles</span>
+            </div>
+        </>
+    )
 }
 
 export default function Tracking() {
@@ -130,7 +223,14 @@ export default function Tracking() {
                                 </div>
 
                                 <h2 className="tracking__timeline-title">Recorrido de la Donación</h2>
-                                <TrackingTimeline steps={result.steps} />
+                                <TrackingTimeline
+                                    steps={result.steps}
+                                    impactReport={
+                                        result.completed
+                                            ? <ImpactReport donor={result.donor} items={result.items} />
+                                            : undefined
+                                    }
+                                />
                             </div>
                         )}
                     </div>
